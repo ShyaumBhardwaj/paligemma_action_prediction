@@ -22,7 +22,7 @@ from sklearn.metrics import precision_score, recall_score, f1_score, confusion_m
 
 
 # ---------------- CONFIG ----------------
-HF_TOKEN = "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"  # or use os.environ.get("HF_TOKEN")
+HF_TOKEN = os.environ.get("HF_TOKEN")  # export HF_TOKEN=... before running
 MODEL_NAME = "google/paligemma-3b-mix-224"
 BASE = "/home/docker_user/paligemma/JAAD-JAAD_2.0"
 
