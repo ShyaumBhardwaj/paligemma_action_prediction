@@ -132,9 +132,12 @@ Instead of a bare Yes/No, the model was asked to answer in a fixed format, `Dire
 ./docker/build_docker.sh
 ./docker/run_docker.sh
 
-# 2. Get JAAD annotations (see https://github.com/ykotseruba/JAAD)
-#    and extract frames from the videos in JAAD_clips/
+# 2. Download the JAAD videos and annotations, then extract frames
 cd JAAD-JAAD_2.0
+bash download_clips.sh
+git clone --depth 1 https://github.com/ykotseruba/JAAD /tmp/JAAD
+cp -r /tmp/JAAD/annotations /tmp/JAAD/annotations_attributes \
+      /tmp/JAAD/annotations_vehicle /tmp/JAAD/annotations_traffic .
 bash split_clips_to_frames.sh
 
 # 3. Build the labelled clip database
@@ -145,7 +148,10 @@ export HF_TOKEN=your_token_here
 python run_paligemma.py
 ```
 
-Key settings at the top of [`run_paligemma.py`](JAAD-JAAD_2.0/run_paligemma.py): `FRAMES_PER_CLIP = 16`, `CLIP_STRIDE = 4`, `CENTER_INDEX = 7`, and `VIDEO_FILTER` (set to `None` to run every test video).
+Key settings at the top of [`run_paligemma.py`](JAAD-JAAD_2.0/run_paligemma.py): `FRAMES_PER_CLIP = 16`, `CLIP_STRIDE = 4`, `CENTER_INDEX = 7`, and `VIDEO_FILTER` (`None` runs every test video; set one ID such as `"video_0277"` for a quick test). Set `JAAD_BASE` if your data lives outside `JAAD-JAAD_2.0/`.
+
+> [!NOTE]
+> This repository contains the PaliGemma pipeline. The DeepSeek-VL2 experiments used the same clips, prompts and labels; their scripts are not included yet.
 
 ### Repository layout
 
@@ -154,9 +160,9 @@ Key settings at the top of [`run_paligemma.py`](JAAD-JAAD_2.0/run_paligemma.py):
 │   ├── create_intention_db.py   # annotations → labelled 16-frame clips
 │   ├── run_paligemma.py         # zero-shot PaliGemma inference + metrics
 │   ├── jaad_data.py             # JAAD interface (MIT, Kotseruba et al.)
+│   ├── download_clips.sh        # fetches the 346 JAAD videos
 │   ├── split_clips_to_frames.sh # ffmpeg frame extraction
-│   ├── split_ids/               # official JAAD splits
-│   └── JAAD_clips/              # JAAD videos (Git LFS)
+│   └── split_ids/               # official JAAD splits
 ├── docker/                      # CUDA 12.1 / PyTorch 2.3 environment
 └── docs/
     ├── CIS4900_report.pdf       # full write-up
@@ -185,7 +191,7 @@ Key settings at the top of [`run_paligemma.py`](JAAD-JAAD_2.0/run_paligemma.py):
 
 ## 🙏 Acknowledgements
 
-Undergraduate research project (CIS*4900), School of Computer Science, University of Guelph. Dataset and `jaad_data.py` by Kotseruba et al., released under the MIT licence. Example frames in `docs/figures` come from JAAD.
+Undergraduate research project (CIS*4900), School of Computer Science, University of Guelph. JAAD annotations and `jaad_data.py` by Kotseruba et al. (MIT licence). Example frames in `docs/figures` come from the JAAD video clips by Rasouli, Kotseruba and Tsotsos, licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/); red boxes and layouts added.
 
 <div align="center">
 <sub>Built by <a href="https://github.com/ShyaumBhardwaj">Shyaum Bhardwaj</a> · <a href="https://www.linkedin.com/in/shyaum-bhardwaj/">LinkedIn</a></sub>

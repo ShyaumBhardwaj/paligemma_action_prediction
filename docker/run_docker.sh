@@ -8,11 +8,8 @@ xauth nlist $DISPLAY | sed -e 's/^..../ffff/' | xauth -f $XAUTH nmerge -
 ########### UPDATE PATHS BELOW BEFORE RUNNING #####################
 ###################################################################
 
-# Provide full path sensor bias code directory
-CODE_FOLDER=$SENSOR_BIAS_PATH
-
-# Provide full path to image data
-SENSOR_BIAS_DATA=$SENSOR_BIAS_PATH/data_v5
+# Repository root (override with CODE_FOLDER=/path ./docker/run_docker.sh)
+CODE_FOLDER="${CODE_FOLDER:-$(cd "$(dirname "$(readlink -f "${BASH_SOURCE}")")/.." && pwd)}"
 
 
 ###################################################################
@@ -120,7 +117,6 @@ echo "Running docker in interactive mode"
 docker run --rm -it --gpus \"device=${GPU_DEVICE}\"  \
 	--mount type=bind,source=${HOME}/.cache/,target=/home/docker_user/.cache \
 	--mount type=bind,source=${CODE_FOLDER},target=${CODE_FOLDER} \
-	-e SENSOR_BIAS_DATA=${CODE_FOLDER}/data_v5 \
 	-m ${MEMORY_LIMIT} \
 	-w ${WORKING_DIR} \
 	-e log=/home/log.txt \

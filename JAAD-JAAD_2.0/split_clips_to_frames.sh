@@ -30,7 +30,7 @@ while read -r vid; do
     echo "Processing $vid"
 
     # Extract frames at default fps
-    ffmpeg -i "$file" "${FRAMES_DIR}/${vid}/%05d.jpeg"
+    ffmpeg -i "$file" "${FRAMES_DIR}/${vid}/%05d.png"
 
 done < "$SPLIT_FILE"
 

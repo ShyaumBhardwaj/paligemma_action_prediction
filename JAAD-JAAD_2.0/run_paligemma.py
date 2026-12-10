@@ -24,13 +24,13 @@ from sklearn.metrics import precision_score, recall_score, f1_score, confusion_m
 # ---------------- CONFIG ----------------
 HF_TOKEN = os.environ.get("HF_TOKEN")  # export HF_TOKEN=... before running
 MODEL_NAME = "google/paligemma-3b-mix-224"
-BASE = "/home/docker_user/paligemma/JAAD-JAAD_2.0"
+BASE = os.environ.get("JAAD_BASE", os.path.dirname(os.path.abspath(__file__)))
 
 DB_PATH = os.path.join(BASE, "intention_db.json")
 OUT_IMG_DIR = os.path.join(BASE, "verify_inputs_single_frame")
 RESULTS_PATH = os.path.join(BASE, "answer_0322.xlsx")
 
-VIDEO_FILTER = "video_0277"   # set to None to use all videos, or a single "video_xxxx"
+VIDEO_FILTER = None   # or a single "video_xxxx" for a quick test
 
 FRAMES_PER_CLIP = 16
 CLIP_STRIDE = 4
